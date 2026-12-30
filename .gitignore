@@ -1,0 +1,19 @@
+# Build output
+target/
+out/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Runtime data (created and seeded automatically on first run)
+data/
+
+# Server address of this computer
+client.properties
+
+# OS / Office temp files
+.DS_Store
+Thumbs.db
+~$*

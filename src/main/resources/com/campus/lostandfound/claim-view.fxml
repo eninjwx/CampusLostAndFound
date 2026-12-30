@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.campus.lostandfound.ui.ClaimController">
+
+    <top>
+        <HBox styleClass="header-bar" alignment="CENTER_LEFT" spacing="12">
+            <VBox spacing="2">
+                <Label fx:id="itemTitleLabel" styleClass="header-title"/>
+                <Label fx:id="itemMetaLabel" styleClass="header-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Back" styleClass="secondary-button" onAction="#onBack"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox>
+            <padding>
+                <Insets top="18" right="22" bottom="18" left="22"/>
+            </padding>
+
+            <!-- Admin: compare the item with the request -->
+            <VBox fx:id="adminBox" styleClass="card" spacing="10" VBox.vgrow="ALWAYS">
+                <Label text="Item" styleClass="section-title"/>
+                <Label fx:id="itemDetailsLabel" wrapText="true" minHeight="-Infinity"/>
+                <HBox fx:id="questionEditBox" spacing="8" alignment="CENTER_LEFT">
+                    <TextField fx:id="newQuestionField" promptText="Secret question (e.g., What color is the sticker?)" HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="correctAnswerField" promptText="Correct answer" prefWidth="170"/>
+                    <Button text="Save Question" styleClass="secondary-button" onAction="#onSaveQuestion"/>
+                </HBox>
+                <Label text="Requests" styleClass="section-title"/>
+                <ListView fx:id="claimsListView" prefHeight="110" VBox.vgrow="ALWAYS"/>
+                <Label fx:id="selectedClaimDetailLabel" wrapText="true" minHeight="-Infinity"/>
+                <HBox spacing="10">
+                    <Button fx:id="approveClaimButton" text="Approve" styleClass="success-button" onAction="#onApproveClaim"/>
+                    <Button fx:id="rejectClaimButton" text="Reject" styleClass="danger-button" onAction="#onRejectClaim"/>
+                </HBox>
+                <HBox fx:id="handoverBox" spacing="8" alignment="CENTER_LEFT">
+                    <Label fx:id="pickupStudentLabel" style="-fx-font-weight: bold;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="pickupIdField" promptText="Item ID from the student" prefWidth="180"/>
+                    <Button text="Hand Over" styleClass="primary-button" onAction="#onHandOver"/>
+                </HBox>
+                <Label fx:id="adminMessageLabel" wrapText="true" style="-fx-text-fill: #475569;"/>
+            </VBox>
+
+            <!-- Student: write a request -->
+            <VBox fx:id="requestBox" styleClass="card" spacing="12">
+                <Label text="Describe the item so the admin can check that it is yours: color, brand, marks, contents, where you lost it."
+                       wrapText="true"/>
+                <TextArea fx:id="proofArea" promptText="Details only the owner knows" prefRowCount="6" wrapText="true"/>
+                <VBox fx:id="questionBox" spacing="6">
+                    <Label fx:id="questionLabel" wrapText="true" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="answerField" promptText="Your answer"/>
+                </VBox>
+                <Label text="Contact note (optional)"/>
+                <TextField fx:id="contactNoteField" promptText="e.g., Available after 14:00 at the library"/>
+                <Label fx:id="claimErrorLabel" wrapText="true" styleClass="login-error"/>
+                <Button fx:id="submitClaimButton" text="Send Request" styleClass="primary-button" maxWidth="Infinity"
+                        onAction="#onSubmitClaim"/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

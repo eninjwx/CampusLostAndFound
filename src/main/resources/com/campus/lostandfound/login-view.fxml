@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="6.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.campus.lostandfound.ui.LoginController">
+    <padding>
+        <Insets top="28" right="36" bottom="28" left="36"/>
+    </padding>
+
+    <ImageView fitHeight="120" preserveRatio="true" smooth="true">
+        <Image url="@baskent-logo.png"/>
+    </ImageView>
+    <Label text="Campus Lost and Found System" styleClass="app-title"/>
+
+    <VBox styleClass="card" spacing="12.0" maxWidth="460">
+        <VBox.margin>
+            <Insets top="16"/>
+        </VBox.margin>
+
+        <TabPane fx:id="loginTabs" tabClosingPolicy="UNAVAILABLE" styleClass="login-tabs">
+            <Tab text="Student Login">
+                <VBox spacing="8.0">
+                    <padding>
+                        <Insets top="16"/>
+                    </padding>
+                    <Label text="Student ID"/>
+                    <TextField fx:id="studentIdField" promptText="Student number"/>
+                    <Label text="Password"/>
+                    <PasswordField fx:id="studentPasswordField" onAction="#onStudentLogin"/>
+                    <Button fx:id="studentLoginButton" text="Login" styleClass="login-button" maxWidth="Infinity"
+                            onAction="#onStudentLogin">
+                        <VBox.margin>
+                            <Insets top="8"/>
+                        </VBox.margin>
+                    </Button>
+                </VBox>
+            </Tab>
+            <Tab text="Admin Login">
+                <VBox spacing="8.0">
+                    <padding>
+                        <Insets top="16"/>
+                    </padding>
+                    <Label text="User Name"/>
+                    <TextField fx:id="adminNameField" promptText="admin"/>
+                    <Label text="Password"/>
+                    <PasswordField fx:id="adminPasswordField" onAction="#onAdminLogin"/>
+                    <Button fx:id="adminLoginButton" text="Login" styleClass="login-button" maxWidth="Infinity"
+                            onAction="#onAdminLogin">
+                        <VBox.margin>
+                            <Insets top="8"/>
+                        </VBox.margin>
+                    </Button>
+                </VBox>
+            </Tab>
+        </TabPane>
+
+        <Label fx:id="errorLabel" text="" wrapText="true" styleClass="login-error"/>
+    </VBox>
+</VBox>

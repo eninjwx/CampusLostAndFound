@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.campus.lostandfound.ui.ReportItemController">
+
+    <top>
+        <HBox styleClass="header-bar" alignment="CENTER_LEFT" spacing="12">
+            <Label text="Report Item" styleClass="header-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Back" styleClass="secondary-button" onAction="#onBack"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="14">
+            <padding>
+                <Insets top="20" right="28" bottom="20" left="28"/>
+            </padding>
+
+            <VBox styleClass="card" spacing="12">
+                <Label text="1. Report Type" styleClass="section-title"/>
+                <HBox spacing="24">
+                    <fx:define>
+                        <ToggleGroup fx:id="reportTypeGroup"/>
+                    </fx:define>
+                    <RadioButton fx:id="lostRadio" text="I lost an item" toggleGroup="$reportTypeGroup" selected="true"/>
+                    <RadioButton fx:id="foundRadio" text="I found an item" toggleGroup="$reportTypeGroup"/>
+                </HBox>
+
+                <Separator/>
+
+                <Label text="2. Item Information" styleClass="section-title"/>
+                <GridPane hgap="12" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="165" prefWidth="175"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Item Name *:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="nameField" promptText="General name only, e.g., Headphones" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Category *:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="categoryCombo" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Campus Location *:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="locationField" promptText="e.g., Engineering Building B204 / Main Library" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Description *:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextArea fx:id="descriptionArea" promptText="Color, brand, marks, contents... Only the admin sees this."
+                              prefRowCount="3" wrapText="true" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Separator/>
+
+                <Label fx:id="specificHeaderLabel" text="3. Lost Item Details" styleClass="section-title"/>
+
+                <!-- LostItem fields -->
+                <GridPane fx:id="lostFieldsPane" hgap="12" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="165" prefWidth="175"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Last Seen Time/Date *:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="lastSeenField" promptText="e.g., Today 14:15" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Reward / Urgency Note:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="rewardField" promptText="Optional (e.g., Urgent - exam notes inside)" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <!-- FoundItem fields -->
+                <GridPane fx:id="foundFieldsPane" hgap="12" vgap="10" visible="false" managed="false">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="165" prefWidth="175"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Current Storage Location *:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="storageLocationField" promptText="e.g., Main Gate Security Desk / Held by me" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Security Handover:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <CheckBox fx:id="handedToSecurityCheck" text="Item has been handed over to Campus Security" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Label fx:id="errorLabel" text="" wrapText="true" style="-fx-text-fill: #dc2626; -fx-font-weight: bold;"/>
+
+                <HBox alignment="CENTER_RIGHT" spacing="10">
+                    <Button text="Submit Report" styleClass="primary-button" onAction="#onSubmit"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
