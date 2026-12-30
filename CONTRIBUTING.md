@@ -5,7 +5,7 @@
 1. GitHub'dan gelen davet e-postasını kabul et.
 2. Projeyi indir:
    ```
-   git clone https://github.com/elif-tasdelen/CampusLostAndFound.git
+   git clone https://github.com/eninjwx/CampusLostAndFound.git
    ```
 3. IntelliJ IDEA'da **File → Open** ile klasörü aç, Project SDK olarak **JDK 21** (veya üstü) seç.
 
@@ -29,5 +29,4 @@
 ## Dikkat
 
 - Doğrudan `main`'e push yapma.
-- Word dosyaları otomatik birleştirilemez. Raporu aynı anda iki kişi düzenlemesin, önce haberleşin.
 - `data/`, `target/` ve `.idea/` repoya girmez, herkesin bilgisayarında kendiliğinden oluşur.
